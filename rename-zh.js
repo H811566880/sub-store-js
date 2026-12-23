@@ -264,12 +264,6 @@ const countryMap = {
   'cf': 'Cloudflare', 'cloudflare': 'Cloudflare'
 };
 
-let GetK = false, AMK = []
-function ObjKA(i) {
-  GetK = true
-  AMK = Object.entries(i)
-}
-
 // 获取手动指定的国家名称
 function getManualCountry(countryInput) {
   if (!countryInput) return "";
@@ -310,6 +304,8 @@ function operator(pro) {
       Allmap[value] = outList[valueIndex];
     });
   });
+  // 每次 operator 调用均使用当前参数构造映射，避免跨订阅复用旧映射。
+  const AMK = Object.entries(Allmap);
 
   if (clear || nx || blnx || key) {
     pro = pro.filter((res) => {
@@ -427,8 +423,6 @@ function operator(pro) {
       }
     }
 
-    !GetK && ObjKA(Allmap)
-    
     let findKey;
     
     // 优先检查是否有手动指定的国家
